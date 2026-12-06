@@ -44,10 +44,10 @@ function footer(){
  '<div class="fbt"><span>© ТД АгроВикинг</span><span>'+esc(REQ[0][1])+', ИНН '+REQ[1][1]+', ОГРН '+REQ[3][1]+'</span><span class="sp"></span><a href="#/docs">Политика обработки персональных данных</a></div></div></footer>';
 }
 /* ---------- слайдер баннеров ---------- */
-var SL=[['slide-1-agroviking.webp','ТД АгроВикинг'],['slide-3-magnus.webp','Официальный дилер Magnus'],['slide-2-dealers.webp','Уралец, Wirax, Lisicki, Бобруйскагромаш']];
+var SL=[['slide-1-agroviking.webp','banner-1-agroviking.webp','ТД АгроВикинг'],['slide-3-magnus.webp','banner-2-magnus.webp','Официальный дилер Magnus'],['slide-2-dealers.webp','banner-3-dealers.webp','Уралец, Wirax, Lisicki, Бобруйскагромаш']];
 var slide=0,timer=null;
 function slider(){
- return '<div class="sl" id="sl" aria-roledescription="carousel"><div class="st">'+SL.map(function(x,i){return '<div class="sd"><img src="img/s/'+x[0]+'" width="1000" height="676" alt="'+x[1]+'"'+(i?' loading="lazy"':'')+'></div>'}).join('')+'</div><button class="ar l" aria-label="Назад">'+ic('chevron-left')+'</button><button class="ar n" aria-label="Вперёд">'+ic('chevron-right')+'</button><div class="dots">'+SL.map(function(x,i){return '<button class="'+(i?'':'on')+'" aria-label="Слайд '+(i+1)+'"></button>'}).join('')+'</div></div>';
+ return '<div class="sl" id="sl" aria-roledescription="carousel"><div class="vp"><div class="st">'+SL.map(function(x,i){return '<div class="sd"><picture><source media="(min-width:1024px)" srcset="img/s/'+x[1]+'" width="1280" height="471"><img src="img/s/'+x[0]+'" width="1000" height="676" alt="'+x[2]+'"'+(i?' loading="lazy"':'')+'></picture></div>'}).join('')+'</div><button class="ar l" aria-label="Назад">'+ic('chevron-left')+'</button><button class="ar n" aria-label="Вперёд">'+ic('chevron-right')+'</button></div><div class="dots">'+SL.map(function(x,i){return '<button class="'+(i?'':'on')+'" aria-label="Слайд '+(i+1)+'"></button>'}).join('')+'</div></div>';
 }
 function initSlider(){
  var el=$('#sl');if(!el)return;var st=$('.st',el),dt=$$('.dots button',el),n=SL.length,hold=false;slide=0;
@@ -84,12 +84,12 @@ function homeTabs(){
  return '<div class="sh"><h2>Популярная техника</h2><div class="tabs2" id="ht">'+T.map(function(t){return '<button data-t="'+t[0]+'" class="'+(t[0]===tabSel?'on':'')+'">'+t[1]+'</button>'}).join('')+'</div><a class="lk" href="#/catalog">Весь каталог '+ic('arrow-right')+'</a></div><div class="cards" id="hc">'+cur[2].slice(0,8).map(card).join('')+'</div>';
 }
 function home(){
- return '<div class="wrap"><div class="hero"><nav class="lm" aria-label="Каталог">'+D.kinds.map(function(k){return '<a href="#/catalog?k='+k.id+'">'+ki(k.id)+'<span>'+esc(k.name)+'</span><em>'+count(k.id)+'</em></a>'}).join('')+'<a class="all" href="#/catalog"><span>Смотреть весь каталог</span>'+ic('arrow-right')+'</a></nav>'+bento()+slider()+'</div>'+
+ return '<div class="wrap"><div class="hm"><nav class="lm" aria-label="Каталог"><div class="lmi"><div class="lml">'+D.kinds.map(function(k){return '<a href="#/catalog?k='+k.id+'">'+ki(k.id)+'<span>'+esc(k.name)+'</span><em>'+count(k.id)+'</em></a>'}).join('')+'<a class="all" href="#/catalog"><span>Смотреть весь каталог</span>'+ic('arrow-right')+'</a></div><div class="lmc"><b>На связи 24/7</b><a class="tel" href="'+PH+'">'+TEL+'</a><button class="btn o sm" data-lead="call">Заказать звонок</button><div class="msg"><a href="'+TG+'" target="_blank" rel="noopener">'+ic('send')+'Telegram</a><a href="'+WA+'" target="_blank" rel="noopener">'+ic('message-circle')+'WhatsApp</a></div></div></div></nav><div class="mn"><div class="hero">'+bento()+slider()+'</div>'+
  '<div class="adv4">'+ADV.slice(0,4).map(function(a){return '<div class="a">'+ic(a[0])+'<div><b>'+a[1]+'</b><span>'+a[2]+'</span></div></div>'}).join('')+'</div>'+
  '<section class="sec" id="hp">'+homeTabs()+'</section>'+
  '<section class="sec"><div class="sh"><h2>Официальный дилер и дистрибьютор заводов</h2></div><div class="brs">'+D.brands.map(function(b){return '<a class="br" href="#/brand/'+b.id+'"><div class="lg">'+blogo(b.id,44)+'</div><b>'+b.name+'</b><span>'+b.lab+'</span></a>'}).join('')+'</div></section>'+
  '<section class="sec"><div class="about"><div><h2>Мы остаёмся с вами после продажи</h2><p class="sub">Новая сельхозтехника и навесное оборудование напрямую от заводов</p><p>ТД АгроВикинг продаёт новую сельскохозяйственную технику и навесное оборудование фермерам, владельцам ЛПХ и коммунальным службам.</p><p>Официальный дилер заводов Magnus и Уралец. Официальный дистрибьютор заводов Wirax, Lisicki и Бобруйскагромаш, а также различного навесного оборудования.</p><p><a class="btn o sm" href="#/about">Подробнее о компании</a></p></div><div class="cl">'+ADV.slice(4).map(function(a){return '<div class="c">'+ic(a[0])+'<div><b>'+a[1]+'</b><span>'+a[2]+'</span></div></div>'}).join('')+'</div></div></section>'+
- '<div class="cta"><div><h2>Подберём технику под ваши задачи</h2><p>Оставьте заявку, менеджер перезвонит и подберёт навесное под ваш трактор</p></div><button class="btn" data-lead="request">Оставить заявку</button></div></div>';
+ '<div class="cta"><div><h2>Подберём технику под ваши задачи</h2><p>Оставьте заявку, менеджер перезвонит и подберёт навесное под ваш трактор</p></div><button class="btn" data-lead="request">Оставить заявку</button></div></div></div></div>';
 }
 /* ---------- каталог и фильтр ---------- */
 var F={b:[],k:[],c:[],q:'',s:''};
